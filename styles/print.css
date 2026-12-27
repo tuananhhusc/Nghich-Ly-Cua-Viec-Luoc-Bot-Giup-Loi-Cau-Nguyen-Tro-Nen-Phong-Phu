@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Print Stylesheet — Ấn phẩm học thuật A4
+   ========================================================================== */
+
+@page {
+  size: A4;
+  margin: 22mm 20mm 24mm 20mm;
+}
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg-page: #FFFFFF !important;
+    --bg-surface: #F7F5F0 !important;
+    --bg-card: #FFFFFF !important;
+    --rule: #CFC8BC !important;
+    --rule-strong: #888076 !important;
+    --ink-primary: #141210 !important;
+    --ink-secondary: #44403A !important;
+    --accent-crimson: #6B1A24 !important;
+    --accent-gold: #8A6628 !important;
+    --sem-peace: #1E3A5F !important;
+    --sem-excess: #9A4407 !important;
+    --sem-acedia: #7F1D1D !important;
+    --reading-scale: 1 !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    color: #141210 !important;
+    font-size: 11pt !important;
+    line-height: 1.65 !important;
+  }
+
+  .no-print,
+  .reading-toolbar,
+  .reading-progress,
+  .toc-rail,
+  .monograph-pullquote,
+  .gloss-popover,
+  dialog {
+    display: none !important;
+  }
+
+  main {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .prose-monograph {
+    max-width: 100% !important;
+    font-size: 10.75pt !important;
+    line-height: 1.62 !important;
+  }
+
+  .monograph-figure-wide {
+    margin-inline: 0 !important;
+  }
+
+  .sidenote {
+    display: block !important;
+    margin: 0.45rem 0 0.75rem 1rem !important;
+    padding: 0.25rem 0 0.25rem 0.65rem !important;
+    border-left: 1.5px solid var(--accent-gold) !important;
+    font-family: var(--font-be-vietnam), system-ui, sans-serif !important;
+    font-size: 8.5pt !important;
+    color: var(--ink-secondary) !important;
+    break-inside: avoid;
+  }
+
+  .gloss-trigger {
+    border-bottom: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .booktable-wrap,
+  .monograph-figure,
+  .practice-step-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .booktable-scroll {
+    overflow: visible !important;
+  }
+
+  .booktable {
+    min-width: 0 !important;
+    font-size: 8.5pt !important;
+  }
+
+  .print-show-all {
+    display: block !important;
+  }
+
+  .bib-list li {
+    display: list-item !important;
+  }
+
+  .bib-link::after {
+    content: " (" attr(href) ")";
+    font-size: 7.5pt;
+    color: #555;
+    word-break: break-all;
+  }
+}

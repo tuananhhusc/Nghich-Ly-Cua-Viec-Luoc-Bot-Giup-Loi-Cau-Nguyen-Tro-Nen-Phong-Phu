@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Design Tokens — Chuyên khảo Thần học Chiêm niệm
+   Light Mode: Giấy da & Mực cổ (mặc định)
+   Dark Mode:  Kinh Chiều / Vesper ([data-theme="dark"])
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg-page: #FAF8F4;
+  --bg-surface: #F3EFE6;
+  --bg-card: #FFFFFF;
+  --rule: #E3DCCF;
+  --rule-strong: #C9BFA9;
+
+  --ink-primary: #1E1B18;
+  --ink-secondary: #5C554C;
+
+  --accent-crimson: #7A1F2B;
+  --accent-gold: #A67C37;
+
+  /* Màu ngữ nghĩa cho La bàn phân định */
+  --sem-peace: #234567;
+  --sem-excess: #B45309;
+  --sem-acedia: #991B1B;
+
+  /* Sắc độ nền mờ theo ngữ nghĩa */
+  --tint-crimson: rgba(122, 31, 43, 0.065);
+  --tint-gold: rgba(166, 124, 55, 0.10);
+  --tint-peace: rgba(35, 69, 103, 0.075);
+  --tint-excess: rgba(180, 83, 9, 0.08);
+  --tint-acedia: rgba(153, 27, 27, 0.075);
+
+  /* Phễu giản lược 5 tầng (sáng → trầm theo chiều sâu chiêm niệm) */
+  --funnel-1: #F3E9E6;
+  --funnel-2: #E6D2CE;
+  --funnel-3: #CE9FA5;
+  --funnel-4: #A04D58;
+  --funnel-5: #7A1F2B;
+  --funnel-1-ink: #3B1A1E;
+  --funnel-2-ink: #3B1A1E;
+  --funnel-3-ink: #2B0F13;
+  --funnel-4-ink: #FAF8F4;
+  --funnel-5-ink: #FAF8F4;
+
+  /* Thang cỡ chữ bài đọc (A− / A / A+ : 0.9 / 1 / 1.12) */
+  --reading-scale: 1;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-page: #141210;
+  --bg-surface: #1E1B18;
+  --bg-card: #24201C;
+  --rule: #3A342D;
+  --rule-strong: #534A3F;
+
+  --ink-primary: #EAE4D9;
+  --ink-secondary: #B5AC9E;
+
+  --accent-crimson: #D16674;
+  --accent-gold: #C9A45C;
+
+  --sem-peace: #8FB3D9;
+  --sem-excess: #E0A050;
+  --sem-acedia: #E58080;
+
+  --tint-crimson: rgba(209, 102, 116, 0.12);
+  --tint-gold: rgba(201, 164, 92, 0.14);
+  --tint-peace: rgba(143, 179, 217, 0.12);
+  --tint-excess: rgba(224, 160, 80, 0.12);
+  --tint-acedia: rgba(229, 128, 128, 0.12);
+
+  --funnel-1: #2A2320;
+  --funnel-2: #3A292A;
+  --funnel-3: #563237;
+  --funnel-4: #763842;
+  --funnel-5: #983B48;
+  --funnel-1-ink: #EAE4D9;
+  --funnel-2-ink: #EAE4D9;
+  --funnel-3-ink: #FAF6F0;
+  --funnel-4-ink: #FAF6F0;
+  --funnel-5-ink: #FAF6F0;
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-card: var(--bg-card);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink-primary);
+  --color-ink-2: var(--ink-secondary);
+  --color-crimson: var(--accent-crimson);
+  --color-gold: var(--accent-gold);
+  --color-peace: var(--sem-peace);
+  --color-excess: var(--sem-excess);
+  --color-acedia: var(--sem-acedia);
+
+  --font-sans: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-serif: var(--font-lora), Georgia, serif;
+  --font-ui: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+}

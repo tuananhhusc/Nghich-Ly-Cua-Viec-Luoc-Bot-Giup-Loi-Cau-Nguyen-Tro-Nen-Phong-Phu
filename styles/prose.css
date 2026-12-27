@@ -1,0 +1,304 @@
+/* ==========================================================================
+   Typography & Editorial Monograph Layout — Aldine Folio / 2-Column Shell
+   ========================================================================== */
+
+html {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem;
+  scroll-padding-bottom: 5.5rem;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-lora), Georgia, serif;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea,
+kbd {
+  font-family: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background-color: var(--tint-crimson);
+  color: var(--ink-primary);
+}
+
+/* Một nhịp mở trang tĩnh lặng duy nhất cho phần đầu chuyên khảo */
+@keyframes folioFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.folio-reveal {
+  animation: folioFadeIn 420ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-reveal {
+    animation: none;
+  }
+}
+
+/* ---------- Thanh cuộn mảnh cho Mục lục bên trái ---------- */
+
+.toc-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent-crimson) 42%, transparent) transparent;
+}
+
+.toc-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.toc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.toc-scroll::-webkit-scrollbar-thumb {
+  background-color: color-mix(in srgb, var(--accent-crimson) 42%, transparent);
+  border-radius: 9999px;
+}
+
+/* ---------- Không gian bài đọc dài (~68ch) ---------- */
+
+.prose-monograph {
+  font-family: var(--font-lora), Georgia, serif;
+  font-size: calc(16.75px * var(--reading-scale));
+  line-height: 1.82;
+  color: var(--ink-primary);
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  .prose-monograph {
+    font-size: calc(18.5px * var(--reading-scale));
+  }
+}
+
+.prose-monograph p {
+  margin-top: 0;
+  margin-bottom: 1.45em;
+}
+
+.prose-monograph strong,
+.prose-monograph b {
+  font-weight: 400;
+  color: var(--ink-primary);
+}
+
+.prose-monograph em {
+  font-style: italic;
+}
+
+/* Trích dẫn kinh điển trong dòng (*“…”*) — giữ đồng nhất Lora nghiêng để không đứt mạch đọc */
+.prose-monograph em[data-quote="true"] {
+  font-family: inherit;
+  font-style: italic;
+  color: var(--ink-primary);
+}
+
+/* Drop Cap — duy nhất cho đoạn dẫn nhập đầu tiên */
+.prose-monograph p[data-dropcap="true"]::first-letter {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 700;
+  font-size: 4.05em;
+  line-height: 0.78;
+  float: left;
+  padding: 0.08em 0.14em 0.02em 0;
+  margin-top: 0.04em;
+  color: var(--accent-crimson);
+}
+
+/* Tiêu đề chương */
+.monograph-chapter {
+  clear: both;
+}
+
+.monograph-chapter-heading {
+  scroll-margin-top: 5rem;
+  clear: both;
+}
+
+/* ---------- Trích dẫn siêu chỉ số [n] kiểu ấn bản học thuật ---------- */
+
+.cite-sup {
+  font-family: var(--font-be-vietnam), system-ui, sans-serif;
+  font-size: 0.65em;
+  font-weight: 600;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 0.14em;
+  margin-right: 0.04em;
+}
+
+.cite-link {
+  display: inline-block;
+  line-height: 1.15;
+  color: var(--accent-crimson);
+  text-decoration: none;
+  padding: 0.06em 0.18em;
+  border-radius: 2px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.cite-link:hover,
+.cite-link:focus-visible {
+  background-color: var(--tint-crimson);
+  color: var(--accent-crimson);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Bảng học thuật kiểu Booktabs thuần (không hộp viền ngoài) ---------- */
+
+.booktable-wrap {
+  clear: both;
+  margin: 2.4rem 0;
+  position: relative;
+}
+
+.booktable-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.booktable {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-family: var(--font-be-vietnam), system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-primary);
+  border-top: 1.75px solid var(--ink-primary);
+  border-bottom: 1.75px solid var(--ink-primary);
+}
+
+.booktable thead th {
+  text-align: left;
+  vertical-align: bottom;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--accent-crimson);
+  background-color: color-mix(in srgb, var(--bg-surface) 70%, transparent);
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.booktable tbody td {
+  vertical-align: top;
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.booktable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.booktable tbody tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--bg-surface) 35%, transparent);
+}
+
+.booktable tbody td:first-child {
+  font-weight: 400;
+  color: var(--ink-primary);
+  min-width: 145px;
+}
+
+/* ---------- Thuật ngữ tương tác (Popover) & Sidenote bản in ---------- */
+
+.gloss-trigger {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0 0.04em;
+  margin: 0;
+  cursor: pointer;
+  display: inline;
+  text-align: left;
+  border-bottom: 1.25px dotted var(--accent-gold);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.gloss-trigger:hover,
+.gloss-trigger:focus-visible,
+.gloss-trigger[aria-expanded="true"] {
+  background-color: var(--tint-gold);
+  border-bottom-style: solid;
+  border-bottom-color: var(--accent-crimson);
+}
+
+.gloss-trigger:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Bố cục 2 cột dùng popover tương tác; Sidenote hiển thị ở bản in */
+.sidenote {
+  display: none;
+}
+
+/* ---------- Bản vẽ / Sơ đồ học thuật mở rộng cân đối trong cột đọc ---------- */
+
+.monograph-figure {
+  position: relative;
+  z-index: 10;
+  clear: both;
+  margin: 2.75rem 0;
+}
+
+@media (min-width: 1280px) {
+  .monograph-figure-wide {
+    margin-inline: -2.25rem;
+  }
+}
+
+.monograph-pullquote {
+  clear: both;
+}
+
+/* ---------- Đánh dấu khi nhảy từ Tìm kiếm (Ctrl K) hoặc #ref-n ---------- */
+
+.search-flash {
+  background-color: var(--tint-gold);
+  border-radius: 4px;
+  transition: background-color 600ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent-crimson);
+  outline-offset: 2px;
+}
+
+li[id^="ref-"]:target {
+  background-color: var(--tint-gold);
+  border-radius: 4px;
+  padding-inline: 0.5rem;
+  margin-inline: -0.5rem;
+  scroll-margin-top: 5rem;
+}
