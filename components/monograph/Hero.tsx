@@ -68,10 +68,10 @@ export function Hero({ title, subtitle, stats }: HeroProps) {
       <figure className="mb-11 border-l-2 border-crimson/80 py-1 pl-5">
         <blockquote className="font-serif space-y-2">
           <p lang="es" className="text-[1.05rem] italic leading-[1.6] text-crimson sm:text-[1.12rem]">
-            “No el mucho saber harta y satisface al ánima, mas el sentir y gustar de las cosas internamente.”
+            No el mucho saber harta y satisface al ánima, mas el sentir y gustar de las cosas internamente.
           </p>
           <p className="text-[0.95rem] leading-relaxed text-ink-2">
-            “Không phải sự biết nhiều, nhưng chính sự cảm nếm bề trong mới làm thỏa mãn linh hồn.”
+            Không phải sự biết nhiều, nhưng chính sự cảm nếm bề trong mới làm thỏa mãn linh hồn.
           </p>
         </blockquote>
         <figcaption className="font-ui mt-2.5 text-xs text-ink-2">

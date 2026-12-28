@@ -1,12 +1,10 @@
 import type { Root, RootContent, Parent, PhrasingContent, Text } from 'mdast';
 
 /**
- * Các cụm chú thích tiếng Anh đặt ngay cạnh cụm tiếng Việt đã dịch đầy đủ trong bài.
- * Lược bỏ để câu văn tiếng Việt liền mạch và dễ tiếp cận hơn, đồng thời giữ nguyên
- * thuật ngữ Linh đạo I-nhã gốc Latinh/Tây Ban Nha (Magis, AMDG, tantum quantum,
- * discreta caritas, acedia, sentir y gustar, no el mucho saber, por compás).
+ * Các cụm chú thích tiếng nước ngoài (Anh / Latinh / Tây Ban Nha) nằm trong ngoặc đơn
+ * ngay cạnh phần diễn đạt tiếng Việt đã đầy đủ ý nghĩa.
  */
-const ENGLISH_GLOSS_PATTERNS: RegExp[] = [
+const FOREIGN_PAREN_PATTERNS: RegExp[] = [
   /\s*\(\s*less is more\s*\)/gi,
   /\s*\(\s*the more universal the good is,\s*the more is it divine\s*\)/gi,
   /\s*\(\s*work smarter,\s*not harder\s*\)/gi,
@@ -21,26 +19,46 @@ const ENGLISH_GLOSS_PATTERNS: RegExp[] = [
   /\s*\(\s*false sense of obligation\s*\)/gi,
   /\s*\(\s*One in,\s*one out\s*\)/gi,
   /\s*\(\s*Examen\s*\)/gi,
+  /\s*\(\s*sentir y gustar\s*\)/gi,
+  /\s*\(\s*no el mucho saber\s*\)/gi,
+  /\s*\(\s*discreta caritas\s*\)/gi,
+  /\s*\(\s*acedia\s*\)/gi,
+  /\s*\(\s*tantum quantum\s*\)/gi,
+  /\s*\(\s*indiferentes\s*\)/gi,
+  /\s*\(\s*oblaciones de mayor estima y mayor momento\s*\)/gi,
+  /\s*\(\s*kenosis\s*\)/gi,
+  /\s*\(\s*No el mucho saber harta y satisface al ánima,\s*mas el sentir y gustar de las cosas internamente\s*\)/gi,
+  /\s*\(\s*entre un anhélito y otro\s*\)/gi,
+  /\s*\(\s*más,\s*más que\s*\)/gi,
+  /\s*\(\s*Catholic Exchange\s*\)/gi,
+  /\s*\(\s*Blessed by Less\s*\)/gi,
+  /\s*\(\s*Spiritual Decluttering\s+trên\s+Ignatian Spirituality\s*\)/gi,
+  /\s*\(\s*agere contra\s*\)/gi,
+  /,\s*por compás/gi,
+  /\s*[\u2014\u2013-]\s*por compás/gi,
 ];
 
 /**
- * Chuẩn hóa một chuỗi văn bản tiếng Việt:
- * - Xóa các cụm tiếng Anh chú thích đi kèm tiếng Việt
+ * Chuẩn hóa chuỗi văn bản hiển thị:
+ * - Xóa các cụm tiếng nước ngoài trong ngoặc đơn đi kèm tiếng Việt
+ * - Xóa toàn bộ dấu ngoặc kép (`“`, `”`, `"`) nhưng giữ nguyên nội dung bên trong
  * - Thay khoảng số dùng dấu `–` thành ` đến `
- * - Chuẩn hóa danh từ riêng có gạch nối (`I-nhã` → `Inhã`, `Rô-ma` → `Roma`, `phản-khối-lượng` → `phản khối lượng`)
- * - Loại bỏ hoàn toàn các dấu `—`, `–`, `-` còn lại trong nội dung hiển thị
+ * - Loại bỏ hoàn toàn các dấu `—`, `–`, `-`
  */
 export function cleanDisplayText(input: string): string {
   let out = input;
 
-  for (const re of ENGLISH_GLOSS_PATTERNS) {
+  for (const re of FOREIGN_PAREN_PATTERNS) {
     out = out.replace(re, '');
   }
+
+  // Xóa toàn bộ dấu ngoặc kép nhưng giữ nguyên chữ bên trong
+  out = out.replace(/[\u201C\u201D"]/g, '');
 
   // Khoảng số dùng en-dash: "1974–1975", "10–15", "LT 12–13"
   out = out.replace(/(\d)\s*\u2013\s*(\d)/g, '$1 đến $2');
 
-  // Từ ghép / tên riêng có gạch nối quen thuộc
+  // Từ ghép / tên riêng có gạch nối
   out = out.replace(/I-nhã/g, 'Inhã');
   out = out.replace(/I-Nhã/g, 'Inhã');
   out = out.replace(/Rô-ma/g, 'Roma');
@@ -48,13 +66,13 @@ export function cleanDisplayText(input: string): string {
   out = out.replace(/Peter-Hans/g, 'Peter Hans');
   out = out.replace(/ô-liu/g, 'ô liu');
 
-  // Dấu gạch ngang đứng giữa câu sau dấu hỏi hoặc giữa hai mệnh đề: "Inhã? - Khi" → "Inhã? Khi"
+  // Dấu gạch ngang sau dấu câu
   out = out.replace(/([?!.:,;])\s*[\u2014\u2013-]\s*/g, '$1 ');
 
   // Dấu `—` hoặc `–` giữa hai vế câu → dấu phẩy tự nhiên
   out = out.replace(/\s*[\u2014\u2013]\s*/g, ', ');
 
-  // Các dấu `-` còn sót lại giữa chữ/số
+  // Các dấu `-` còn sót lại
   out = out.replace(/\s*-\s*/g, ' ');
 
   // Dọn khoảng trắng và dấu câu thừa phát sinh
@@ -62,17 +80,13 @@ export function cleanDisplayText(input: string): string {
   out = out.replace(/\s+([.,;:!?)])/g, '$1');
   out = out.replace(/,\s*,/g, ',');
   out = out.replace(/:\s*,/g, ':');
-  out = out.replace(/\(\s+,/g, '(');
+  out = out.replace(/\(\s*,/g, '(');
   out = out.replace(/ {2,}/g, ' ');
 
   return out;
 }
 
-/**
- * Loại bỏ các cụm chú thích tiếng Anh dạng `(<em>less is more</em>)` nằm trải qua
- * ba node anh em: text kết thúc bằng `(` + emphasis tiếng Anh + text bắt đầu bằng `)`.
- */
-const ENGLISH_EM_TEXT = new Set([
+const FOREIGN_EM_TEXT = new Set([
   'less is more',
   'the more universal the good is, the more is it divine',
   'work smarter, not harder',
@@ -86,30 +100,87 @@ const ENGLISH_EM_TEXT = new Set([
   'checklist',
   'false sense of obligation',
   'one in, one out',
+  'sentir y gustar',
+  'no el mucho saber',
+  'discreta caritas',
+  'acedia',
+  'tantum quantum',
+  'indiferentes',
+  'oblaciones de mayor estima y mayor momento',
+  'kenosis',
+  'no el mucho saber harta y satisface al ánima, mas el sentir y gustar de las cosas internamente',
+  'entre un anhélito y otro',
+  'catholic exchange',
+  'blessed by less',
+  'agere contra',
 ]);
 
-function stripParentheticalEnglish(children: PhrasingContent[]): PhrasingContent[] {
+function isForeignEm(node: PhrasingContent): boolean {
+  if (node.type !== 'emphasis') return false;
+  if (node.children.length !== 1 || node.children[0].type !== 'text') return false;
+  return FOREIGN_EM_TEXT.has(node.children[0].value.trim().toLowerCase());
+}
+
+function getEmText(node: PhrasingContent): string {
+  if (node.type !== 'emphasis') return '';
+  if (node.children.length !== 1 || node.children[0].type !== 'text') return '';
+  return node.children[0].value.trim().toLowerCase();
+}
+
+/**
+ * Gỡ bỏ các cụm chú thích ngoại ngữ nằm trong ngoặc đơn trải qua nhiều node inline:
+ * - `(` + `<em>discreta caritas</em>` + `)`
+ * - `(` + `<em>más</em>` + `, ` + `<em>más que</em>` + `)`
+ * - `(` + `<em>Spiritual Decluttering</em>` + ` trên ` + `<em>Ignatian Spirituality</em>` + `)`
+ */
+function stripParentheticalForeign(children: PhrasingContent[]): PhrasingContent[] {
   const out: PhrasingContent[] = [];
   for (let i = 0; i < children.length; i++) {
     const prev = out[out.length - 1];
     const curr = children[i];
-    const next = children[i + 1];
 
+    // Mẫu 1: `(` + <em>foreign</em> + `)`
+    const next1 = children[i + 1];
     if (
       prev &&
       prev.type === 'text' &&
-      curr.type === 'emphasis' &&
-      curr.children.length === 1 &&
-      curr.children[0].type === 'text' &&
-      ENGLISH_EM_TEXT.has(curr.children[0].value.trim().toLowerCase()) &&
-      next &&
-      next.type === 'text' &&
+      isForeignEm(curr) &&
+      next1 &&
+      next1.type === 'text' &&
       /\(\s*$/.test(prev.value) &&
-      /^\s*\)/.test(next.value)
+      /^\s*\)/.test(next1.value)
     ) {
       prev.value = prev.value.replace(/\s*\(\s*$/, '');
-      next.value = next.value.replace(/^\s*\)/, '');
+      next1.value = next1.value.replace(/^\s*\)/, '');
       continue;
+    }
+
+    // Mẫu 2: `(` + <em>A</em> + text(`,` / `trên`) + <em>B</em> + `)`
+    const mid = children[i + 1];
+    const em2 = children[i + 2];
+    const next3 = children[i + 3];
+    if (
+      prev &&
+      prev.type === 'text' &&
+      /\(\s*$/.test(prev.value) &&
+      mid &&
+      mid.type === 'text' &&
+      em2 &&
+      next3 &&
+      next3.type === 'text' &&
+      /^\s*\)/.test(next3.value)
+    ) {
+      const a = getEmText(curr);
+      const b = getEmText(em2);
+      if (
+        (a === 'más' && b === 'más que') ||
+        (a === 'spiritual decluttering' && b === 'ignatian spirituality')
+      ) {
+        prev.value = prev.value.replace(/\s*\(\s*$/, '');
+        next3.value = next3.value.replace(/^\s*\)/, '');
+        i += 2;
+        continue;
+      }
     }
 
     out.push(curr);
@@ -118,8 +189,8 @@ function stripParentheticalEnglish(children: PhrasingContent[]): PhrasingContent
 }
 
 /**
- * Chuyển toàn bộ in đậm (`strong`) trong thân bài, danh sách và ô nội dung bảng
- * thành chữ thường; đồng thời làm sạch dấu `–`, `-`, `—` và các chú thích tiếng Anh.
+ * Chuẩn hóa văn bản để dễ đọc: gỡ in đậm thân bài, gỡ ngoặc kép, gỡ dấu gạch ngang
+ * và gỡ các chú thích ngoại ngữ trong ngoặc đơn đi kèm tiếng Việt.
  */
 export function applyReadabilityPass(tree: Root): void {
   walk(tree, false);
@@ -131,13 +202,12 @@ function walk(node: Parent, inBodyContainer: boolean): void {
   const isTableRow = node.type === 'tableRow';
   const children = node.children as RootContent[];
 
-  // Ở cấp inline, trước hết gỡ cụm `(` + `<em>english</em>` + `)`
   const cleanedInline =
     node.type === 'paragraph' ||
     node.type === 'tableCell' ||
     node.type === 'heading' ||
     node.type === 'strong'
-      ? (stripParentheticalEnglish(children as PhrasingContent[]) as RootContent[])
+      ? (stripParentheticalForeign(children as PhrasingContent[]) as RootContent[])
       : children;
 
   const nextChildren: RootContent[] = [];
@@ -145,7 +215,6 @@ function walk(node: Parent, inBodyContainer: boolean): void {
   for (let i = 0; i < cleanedInline.length; i++) {
     const child = cleanedInline[i];
 
-    // Không biến header bảng (hàng đầu tiên của table) mất cấu trúc, chỉ làm sạch chữ
     if (child.type === 'table') {
       const rows = child.children;
       rows.forEach((row, rIdx) => {
@@ -177,7 +246,6 @@ function walk(node: Parent, inBodyContainer: boolean): void {
     nextChildren.push(child);
   }
 
-  // Gộp các node text liền kề để làm sạch dấu câu / khoảng trắng biên
   const merged: RootContent[] = [];
   for (const c of nextChildren) {
     const last = merged[merged.length - 1];

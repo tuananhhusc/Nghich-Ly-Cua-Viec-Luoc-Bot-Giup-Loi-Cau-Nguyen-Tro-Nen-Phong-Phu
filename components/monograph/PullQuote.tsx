@@ -18,7 +18,7 @@ export function PullQuote({ 'data-quote': quoteId }: PullQuoteProps) {
       className="monograph-pullquote my-8 border-l-2 border-crimson bg-surface/45 py-4 pr-5 pl-5 sm:pl-6"
     >
       <p className="font-serif text-[1.08rem] italic leading-[1.68] text-ink sm:text-[1.15rem]">
-        “{quote.text}”
+        {quote.text}
       </p>
       {quote.original && (
         <p lang="es" className="font-serif mt-2 text-[0.95rem] italic leading-relaxed text-crimson/90">

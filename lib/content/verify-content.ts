@@ -66,17 +66,22 @@ function main() {
     fail(`Văn bản render lệch so với nguồn đã chuẩn hóa tại ký tự #${diffAt}`);
   }
 
-  // 2. Xác nhận 0 dấu –, -, — và 0 ký tự Markdown thừa trong thân bài
+  // 2. Xác nhận 0 dấu –, -, —, 0 dấu ngoặc kép “ ” " và 0 ký tự Markdown thừa trong thân bài
   const badDash = renderedText.match(/[\u2014\u2013-]/);
   if (badDash && badDash.index !== undefined) {
     const ctx = renderedText.slice(Math.max(0, badDash.index - 25), badDash.index + 25);
     fail(`Vẫn còn dấu gạch ngang "${badDash[0]}" trong nội dung: "${ctx}"`);
   }
+  const badQuote = renderedText.match(/[\u201C\u201D"]/);
+  if (badQuote && badQuote.index !== undefined) {
+    const ctx = renderedText.slice(Math.max(0, badQuote.index - 25), badQuote.index + 25);
+    fail(`Vẫn còn dấu ngoặc kép "${badQuote[0]}" trong nội dung: "${ctx}"`);
+  }
   if (renderedText.includes('*') || renderedText.includes('〔') || renderedText.includes('〕')) {
     fail('Phát hiện ký tự Markdown thừa (`*`, `〔`, `〕`) lọt vào văn bản hiển thị!');
   }
 
-  // 3. Xác nhận 0 cụm chú thích tiếng Anh thừa còn sót
+  // 3. Xác nhận 0 cụm chú thích ngoại ngữ trong ngoặc đơn còn sót
   const forbiddenGlosses = [
     'less is more',
     'work smarter, not harder',
@@ -90,10 +95,19 @@ function main() {
     'progressive simplification',
     'discriminating charity',
     'contemplatives in action',
+    '(discreta caritas)',
+    '(sentir y gustar)',
+    '(no el mucho saber)',
+    '(acedia)',
+    '(tantum quantum)',
+    '(indiferentes)',
+    '(kenosis)',
+    '(entre un anhélito y otro)',
+    'por compás',
   ];
   for (const g of forbiddenGlosses) {
     if (renderedText.toLowerCase().includes(g.toLowerCase())) {
-      fail(`Vẫn còn cụm tiếng Anh chưa xóa: "${g}"`);
+      fail(`Vẫn còn cụm ngoại ngữ chưa xóa: "${g}"`);
     }
   }
 
@@ -105,7 +119,7 @@ function main() {
   if (strongCount > 0) {
     fail(`Vẫn còn ${strongCount} thẻ <strong> in đậm trong nội dung bài viết!`);
   }
-  console.log(`✓ Nội dung đã chuẩn hóa sạch: ${renderedText.length.toLocaleString('en-US')} ký tự · 0 dấu –, -, — · 0 chú thích tiếng Anh thừa · 0 thẻ in đậm <strong>.`);
+  console.log(`✓ Nội dung đã chuẩn hóa sạch: ${renderedText.length.toLocaleString('en-US')} ký tự · 0 dấu –, -, — · 0 ngoặc kép “” · 0 chú thích ngoại ngữ trong ngoặc · 0 thẻ in đậm <strong>.`);
 
   // 5. Kiểm tra cấu trúc bắt buộc
   const s = monograph.stats;
@@ -136,8 +150,7 @@ function main() {
     'số 23', 'số 97', 'số 167', '622 đến 623', 'LT 2', 'LT 75', 'LT 76', 'LT 62', '118 đến 120',
     'LT 121 đến 126', 'LT 234', 'LT 249 đến 257', 'LT 254', 'LT 258 đến 260', 'LT 258', 'LT 335',
     'LT 77', 'số 18', 'LT 12 đến 13', 'LT 12', 'LT 13', 'LT 318', 'LT 319', '[582]',
-    'No el mucho saber harta y satisface al ánima, mas el sentir y gustar de las cosas internamente',
-    'entre un anhélito y otro', 'discreta caritas', 'tantum quantum', 'acedia', 'AMDG',
+    'ít hơn lại là nhiều hơn', 'đức ái phân định', 'lười biếng thiêng liêng', 'AMDG',
   ];
   for (const tok of requiredTokens) {
     if (!renderedText.includes(tok)) fail(`Thiếu cụm bắt buộc trong thân bài: "${tok}"`);

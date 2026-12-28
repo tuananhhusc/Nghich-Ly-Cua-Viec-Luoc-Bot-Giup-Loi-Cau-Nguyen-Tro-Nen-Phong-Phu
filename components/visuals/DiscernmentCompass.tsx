@@ -86,10 +86,10 @@ export function DiscernmentCompass() {
             </span>
             <span className="inline-flex items-center gap-1.5 font-semibold text-peace">
               <span className="h-2 w-2 rounded-full bg-peace" aria-hidden="true" />
-              Trung đạo Inhã (Discreta Caritas)
+              Trung đạo Inhã (Đức ái phân định)
             </span>
             <span className="inline-flex items-center gap-1.5 text-acedia">
-              Bất cập: Sầu khổ &amp; Acedia
+              Bất cập: Sầu khổ &amp; Lười biếng
               <span className="h-2 w-2 rounded-full bg-acedia" aria-hidden="true" />
             </span>
           </div>

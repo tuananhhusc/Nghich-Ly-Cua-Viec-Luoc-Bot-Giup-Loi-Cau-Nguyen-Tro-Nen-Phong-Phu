@@ -60,8 +60,8 @@ export function extractPreamble(tree: Root): Preamble {
 /* ---------- Bước 2 (sau khi nhận diện trích dẫn): dựng cấu trúc chuyên khảo ---------- */
 
 const TABLE_CAPTIONS = [
-  'Bảng 1. Ngộ nhận về “Nhiều hơn” (Magis giả tạo) đối chiếu với tinh thần Magis đích thực trong Linh đạo Inhã',
-  'Bảng 2. Sáu văn kiện lịch sử của Thánh Inhã về nghệ thuật “lược bớt” trong cầu nguyện và khổ chế',
+  'Bảng 1. Ngộ nhận về Nhiều hơn (Magis giả tạo) đối chiếu với tinh thần Magis đích thực trong Linh đạo Inhã',
+  'Bảng 2. Sáu văn kiện lịch sử của Thánh Inhã về nghệ thuật lược bớt trong cầu nguyện và khổ chế',
 ];
 
 export function buildStructure(tree: Root, bibliographyHeading: string): { toc: TocItem[] } {
